@@ -2,6 +2,8 @@
 
 Please include a summary of the change and which issue is fixed. Please also include relevant motivation and context. List any dependencies that are required for this change.
 
+The **PR title** must follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `feat(header): add dark mode toggle`. See [CONTRIBUTING.md](/CONTRIBUTING.md).
+
 Fixes # (issue)
 
 ## Type of change

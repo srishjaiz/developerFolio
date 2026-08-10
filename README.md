@@ -24,6 +24,7 @@ Created something awesome for your fork of the portfolio and want to share it? F
 - [Linking blogs section to Medium](#linking-blogs-section-to-medium)
 - [Change and Customize](#change-and-customize-every-section-according-to-your-need)
 - [Deployment](#deployment)
+- [Contributing](#contributing)
 - [Technologies Used](#technologies-used)
 - [Illustrations](#illustrations)
 - [For the Future](#for-the-future)
@@ -240,6 +241,11 @@ You could also host directly with Netlify by linking your own repository.
 [![Deploy To Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/saadpasta/developerFolio)
 
 For more information, read [hosting on Netlify](https://create-react-app.dev/docs/deployment/#netlify).
+
+
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Branch names follow [Conventional Branch](https://conventionalbranch.org/) (`feature/add-dark-mode`) and commit messages / PR titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`feat(header): add dark mode toggle`). CI checks format, tests, and the production build on every pull request.
 
 
 ## Technologies Used 
