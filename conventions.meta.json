@@ -1,0 +1,89 @@
+{
+  "commit": {
+    "spec": "https://www.conventionalcommits.org/en/v1.0.0/",
+    "format": "<type>(<optional-scope>): <description>",
+    "headerMaxLength": 100,
+    "types": [
+      {"value": "feat", "description": "New feature"},
+      {"value": "fix", "description": "Bug fix"},
+      {"value": "docs", "description": "Documentation only"},
+      {"value": "style", "description": "Formatting only, no logic change"},
+      {
+        "value": "refactor",
+        "description": "Restructure without behavior change"
+      },
+      {"value": "perf", "description": "Performance improvement"},
+      {"value": "test", "description": "Add or update tests"},
+      {"value": "build", "description": "Build system or dependencies"},
+      {"value": "ci", "description": "CI/CD configuration"},
+      {
+        "value": "chore",
+        "description": "Maintenance that does not touch src or tests"
+      },
+      {"value": "revert", "description": "Revert a previous commit"}
+    ],
+    "examples": [
+      "feat(header): add dark mode toggle",
+      "fix(resume): correct download path",
+      "docs: document branch and commit conventions",
+      "ci: add format, test, and build pipeline"
+    ],
+    "invalidExamples": [
+      "Updated Dockerfile",
+      "feat: Add Dark Mode",
+      "fix: missing period."
+    ]
+  },
+  "branch": {
+    "spec": "https://conventionalbranch.org/",
+    "format": "<type>/<short-kebab-description>",
+    "types": [
+      {
+        "value": "feature",
+        "aliases": ["feat"],
+        "description": "New functionality"
+      },
+      {"value": "bugfix", "aliases": ["fix"], "description": "Bug fixes"},
+      {
+        "value": "hotfix",
+        "aliases": [],
+        "description": "Urgent production fixes"
+      },
+      {"value": "release", "aliases": [], "description": "Release preparation"},
+      {
+        "value": "chore",
+        "aliases": [],
+        "description": "Dependencies, tooling, maintenance"
+      },
+      {"value": "docs", "aliases": [], "description": "Documentation only"},
+      {
+        "value": "refactor",
+        "aliases": [],
+        "description": "Code restructuring without behavior change"
+      },
+      {"value": "test", "aliases": [], "description": "Tests only"},
+      {
+        "value": "ci",
+        "aliases": [],
+        "description": "CI/CD and pipeline changes"
+      }
+    ],
+    "aiTypes": ["ai", "copilot", "cursor", "claude", "codex"],
+    "trunk": ["main", "master", "develop", "gh-pages"],
+    "bots": ["dependabot", "renovate", "pre-commit-ci", "github-actions"],
+    "examples": [
+      "feature/add-dark-mode",
+      "fix/resume-download-path",
+      "chore/update-dependencies",
+      "ci/add-pipeline-and-conventions",
+      "docs/update-readme",
+      "release/v1.2.0"
+    ],
+    "invalidExamples": [
+      "init_changes",
+      "Fix/Resume",
+      "feature/new_login",
+      "feature/-login"
+    ]
+  }
+}

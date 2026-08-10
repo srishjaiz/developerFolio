@@ -30,7 +30,7 @@
     "format": "prettier --write \"./**/*.{js,css,json,scss}\"",
     "check-format": "prettier -c \"./**/*.{js,css,json,scss}\"",
     "prepare": "husky",
-    "lint:branch": "bash scripts/validate-branch-name.sh",
+    "lint:branch": "node scripts/conventions.js branch",
     "lint:commit": "commitlint --edit"
   },
   "lint-staged": {

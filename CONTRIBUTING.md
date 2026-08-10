@@ -1,6 +1,6 @@
 # Contributing
 
-This project uses **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)** for commit messages and PR titles, and **[Conventional Branch](https://conventionalbranch.org/)** for branch names. GitHub Actions and local git hooks enforce these formats.
+This project uses **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)** for commit messages and PR titles, and **[Conventional Branch](https://conventionalbranch.org/)** for branch names. The shared source of truth is [`conventions.meta.json`](conventions.meta.json). GitHub Actions, Husky, and Grok project hooks all read that file.
 
 ## Branch names
 
@@ -113,6 +113,8 @@ After `npm install`, Husky installs git hooks:
 - **pre-commit** — Prettier via lint-staged
 - **commit-msg** — Conventional Commits via commitlint
 - **pre-push** — branch name via `scripts/validate-branch-name.sh`
+
+Grok project hooks in `.grok/hooks/` also block non-conforming `git commit` and `git checkout -b` / `git switch -c` commands. Trust the folder with `/hooks-trust` so they run.
 
 Useful commands:
 

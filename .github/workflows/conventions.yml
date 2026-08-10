@@ -22,7 +22,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          # Conventional Commits types from @commitlint/config-conventional
+          # Keep in sync with conventions.meta.json commit.types
           types: |
             build
             chore
