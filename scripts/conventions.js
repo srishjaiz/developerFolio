@@ -8,14 +8,8 @@ const path = require("path");
 const {execSync} = require("child_process");
 
 function findRepoRoot() {
-  if (process.env.GROK_WORKSPACE_ROOT) {
-    return process.env.GROK_WORKSPACE_ROOT;
-  }
-  if (process.env.CLAUDE_PROJECT_DIR) {
-    return process.env.CLAUDE_PROJECT_DIR;
-  }
-  let dir = process.cwd();
-  for (let i = 0; i < 12; i += 1) {
+  let dir = __dirname;
+  for (let i = 0; i < 8; i += 1) {
     if (fs.existsSync(path.join(dir, "conventions.meta.json"))) {
       return dir;
     }
@@ -170,166 +164,6 @@ function commitHelp(detail, meta = loadMeta()) {
   ].join("\n");
 }
 
-function tokenize(command) {
-  const tokens = [];
-  const value = String(command || "");
-  let current = "";
-  let quote = null;
-  for (let i = 0; i < value.length; i += 1) {
-    const char = value[i];
-    if (quote) {
-      if (char === "\\" && quote === '"') {
-        current += value[i + 1] || "";
-        i += 1;
-        continue;
-      }
-      if (char === quote) {
-        quote = null;
-        continue;
-      }
-      current += char;
-      continue;
-    }
-    if (char === "'" || char === '"') {
-      quote = char;
-      continue;
-    }
-    if (/\s/.test(char)) {
-      if (current) {
-        tokens.push(current);
-        current = "";
-      }
-      continue;
-    }
-    if (char === "\\" && value[i + 1]) {
-      current += value[i + 1];
-      i += 1;
-      continue;
-    }
-    current += char;
-  }
-  if (current) {
-    tokens.push(current);
-  }
-  return tokens;
-}
-
-function skipGitGlobalOptions(tokens, startIndex) {
-  let index = startIndex;
-  while (index < tokens.length) {
-    const token = tokens[index];
-    if (
-      token === "-C" ||
-      token === "-c" ||
-      token === "--git-dir" ||
-      token === "--work-tree" ||
-      token === "--namespace" ||
-      token === "--config-env"
-    ) {
-      index += 2;
-      continue;
-    }
-    if (
-      token.startsWith("--git-dir=") ||
-      token.startsWith("--work-tree=") ||
-      token.startsWith("--namespace=") ||
-      (token.startsWith("-c") && token.includes("="))
-    ) {
-      index += 1;
-      continue;
-    }
-    break;
-  }
-  return index;
-}
-
-function extractCreatedBranch(command) {
-  const tokens = tokenize(command);
-  for (let i = 0; i < tokens.length; i += 1) {
-    if (tokens[i] !== "git") {
-      continue;
-    }
-    const subIndex = skipGitGlobalOptions(tokens, i + 1);
-    const subcommand = tokens[subIndex];
-    if (subcommand === "checkout" || subcommand === "switch") {
-      for (let j = subIndex + 1; j < tokens.length; j += 1) {
-        if (
-          tokens[j] === "-b" ||
-          tokens[j] === "-B" ||
-          tokens[j] === "-c" ||
-          tokens[j] === "-C" ||
-          tokens[j] === "--create" ||
-          tokens[j] === "--force-create"
-        ) {
-          return tokens[j + 1] || "";
-        }
-      }
-    }
-    if (subcommand === "branch") {
-      const args = tokens.slice(subIndex + 1);
-      const managesExisting = args.some(token =>
-        /^(?:-[dDmlcCvaur]|--delete|--move|--copy|--list|--remotes|--all|--verbose|--unset-upstream|--set-upstream-to|--edit-description|--merged|--no-merged|--show-current|--contains)/.test(
-          token
-        )
-      );
-      if (managesExisting) {
-        return "";
-      }
-      const names = args.filter(token => !token.startsWith("-"));
-      if (names.length === 1) {
-        return names[0];
-      }
-    }
-  }
-  return "";
-}
-
-function extractCommitMessages(command) {
-  const tokens = tokenize(command);
-  const messages = [];
-  let sawCommit = false;
-  for (let i = 0; i < tokens.length; i += 1) {
-    if (tokens[i] === "git") {
-      const subIndex = skipGitGlobalOptions(tokens, i + 1);
-      if (tokens[subIndex] === "commit") {
-        sawCommit = true;
-      }
-    }
-    if (!sawCommit) {
-      continue;
-    }
-    if (tokens[i] === "-m" || tokens[i] === "--message") {
-      messages.push(tokens[i + 1] || "");
-      i += 1;
-      continue;
-    }
-    if (tokens[i].startsWith("--message=")) {
-      messages.push(tokens[i].slice("--message=".length));
-    }
-  }
-  return {sawCommit, message: messages.join("\n\n")};
-}
-
-function inspectGitCommand(command, meta = loadMeta()) {
-  const createdBranch = extractCreatedBranch(command);
-  if (createdBranch) {
-    const result = isValidBranchName(createdBranch, meta);
-    if (!result.ok) {
-      return {decision: "deny", reason: result.reason};
-    }
-  }
-
-  const commit = extractCommitMessages(command);
-  if (commit.sawCommit && commit.message) {
-    const result = isValidCommitMessage(commit.message, meta);
-    if (!result.ok) {
-      return {decision: "deny", reason: result.reason};
-    }
-  }
-
-  return {decision: "allow"};
-}
-
 function currentBranchName() {
   try {
     return execSync("git rev-parse --abbrev-ref HEAD", {
@@ -339,19 +173,6 @@ function currentBranchName() {
   } catch (error) {
     return "";
   }
-}
-
-function printAgentContext(meta = loadMeta()) {
-  return [
-    "Git conventions for this repository (see conventions.meta.json):",
-    "",
-    `Branches: ${meta.branch.format}`,
-    `  examples: ${meta.branch.examples.slice(0, 3).join(", ")}`,
-    `Commits and PR titles: ${meta.commit.format}`,
-    `  examples: ${meta.commit.examples.slice(0, 2).join("; ")}`,
-    "",
-    "Do not use ad-hoc names like init_changes or Updated Dockerfile."
-  ].join("\n");
 }
 
 function main(argv) {
@@ -379,22 +200,7 @@ function main(argv) {
     console.log("Commit message is valid.");
     return;
   }
-  if (command === "git-command") {
-    const result = inspectGitCommand(argv.slice(3).join(" "), meta);
-    if (result.decision === "deny") {
-      console.error(result.reason);
-      process.exit(1);
-    }
-    console.log("Git command is valid.");
-    return;
-  }
-  if (command === "context") {
-    console.log(printAgentContext(meta));
-    return;
-  }
-  console.error(
-    "Usage: conventions.js <branch [name]|commit [message]|git-command <cmd>|context>"
-  );
+  console.error("Usage: conventions.js <branch [name]|commit [message]>");
   process.exit(2);
 }
 
@@ -402,8 +208,6 @@ module.exports = {
   loadMeta,
   isValidBranchName,
   isValidCommitMessage,
-  inspectGitCommand,
-  printAgentContext,
   commitTypeValues,
   branchTypeValues
 };

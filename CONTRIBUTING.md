@@ -1,6 +1,6 @@
 # Contributing
 
-This project uses **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)** for commit messages and PR titles, and **[Conventional Branch](https://conventionalbranch.org/)** for branch names. The shared source of truth is [`conventions.meta.json`](conventions.meta.json). GitHub Actions, Husky, and Grok project hooks all read that file.
+This project uses **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)** for commit messages and PR titles, and **[Conventional Branch](https://conventionalbranch.org/)** for branch names. The shared source of truth is [`conventions.meta.json`](conventions.meta.json). Local git hooks and GitHub Actions both read that file.
 
 ## Branch names
 
@@ -108,13 +108,11 @@ feat(header): add dark mode toggle
 
 ## Local checks
 
-After `npm install`, Husky installs git hooks:
+After `npm install`, Husky installs git hooks that run for every clone, editor, and CI machine:
 
-- **pre-commit** — Prettier via lint-staged
+- **pre-commit** — Prettier via lint-staged, plus branch name check
 - **commit-msg** — Conventional Commits via commitlint
 - **pre-push** — branch name via `scripts/validate-branch-name.sh`
-
-Grok project hooks in `.grok/hooks/` also block non-conforming `git commit` and `git checkout -b` / `git switch -c` commands. Trust the folder with `/hooks-trust` so they run.
 
 Useful commands:
 
