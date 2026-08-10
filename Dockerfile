@@ -13,6 +13,9 @@ COPY package.json ./
 
 RUN apk add --no-cache git
 
+# Skip git hooks inside the image.
+ENV HUSKY=0
+
 # Install any needed packages
 RUN npm install
 
