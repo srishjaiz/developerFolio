@@ -54,5 +54,4 @@ describe("Podcast", () => {
     mount(withStyle(<Podcast />, {isDark: false}));
     expect(consoleLogSpy).toHaveBeenCalled();
   });
-
 });

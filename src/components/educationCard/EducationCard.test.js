@@ -31,9 +31,7 @@ describe("EducationCard", () => {
       "Test University"
     );
     expect(wrapper.find(".education-text-subHeader").text()).toBe("BSc CS");
-    expect(wrapper.find(".education-text-duration").text()).toBe(
-      "2015 - 2019"
-    );
+    expect(wrapper.find(".education-text-duration").text()).toBe("2015 - 2019");
     expect(wrapper.find(".education-text-desc").text()).toBe("Studied hard");
     expect(wrapper.find("li.subTitle").length).toBe(2);
     expect(wrapper.find("img.education-roundedimg").prop("src")).toBe(
@@ -45,9 +43,9 @@ describe("EducationCard", () => {
     const wrapper = mount(
       withStyle(<EducationCard school={school} />, {isDark: true})
     );
-    expect(
-      wrapper.find(".dark-mode.education-text-subHeader").exists()
-    ).toBe(true);
+    expect(wrapper.find(".dark-mode.education-text-subHeader").exists()).toBe(
+      true
+    );
     expect(wrapper.find(".dark-mode.education-text-duration").exists()).toBe(
       true
     );

@@ -25,7 +25,9 @@ describe("SocialMedia", () => {
     const wrapper = shallow(<SocialMedia />);
     expect(wrapper.find(".social-media-div").exists()).toBe(true);
     if (socialMediaLinks.github) {
-      expect(wrapper.find("a.github").prop("href")).toBe(socialMediaLinks.github);
+      expect(wrapper.find("a.github").prop("href")).toBe(
+        socialMediaLinks.github
+      );
     }
     if (socialMediaLinks.gmail) {
       expect(wrapper.find("a.google").prop("href")).toBe(

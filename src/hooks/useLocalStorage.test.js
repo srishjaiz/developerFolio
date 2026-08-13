@@ -46,7 +46,11 @@ describe("useLocalStorage", () => {
     window.localStorage.setItem("theme", JSON.stringify(true));
     const onRender = jest.fn();
     mount(
-      <TestComponent storageKey="theme" initialValue={false} onRender={onRender} />
+      <TestComponent
+        storageKey="theme"
+        initialValue={false}
+        onRender={onRender}
+      />
     );
     expect(onRender).toHaveBeenCalledWith(true, expect.any(Function));
   });
@@ -80,7 +84,11 @@ describe("useLocalStorage", () => {
     window.localStorage.setItem("bad", "{not-json");
     const onRender = jest.fn();
     mount(
-      <TestComponent storageKey="bad" initialValue="fallback" onRender={onRender} />
+      <TestComponent
+        storageKey="bad"
+        initialValue="fallback"
+        onRender={onRender}
+      />
     );
     expect(onRender).toHaveBeenCalledWith("fallback", expect.any(Function));
     expect(console.log).toHaveBeenCalled();

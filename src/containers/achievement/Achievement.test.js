@@ -26,9 +26,9 @@ describe("Achievement", () => {
     expect(
       wrapper.find(".dark-mode.heading.achievement-heading").exists()
     ).toBe(true);
-    expect(wrapper.find(".dark-mode.subTitle.achievement-subtitle").exists()).toBe(
-      true
-    );
+    expect(
+      wrapper.find(".dark-mode.subTitle.achievement-subtitle").exists()
+    ).toBe(true);
   });
 
   it("returns null when display is false", () => {

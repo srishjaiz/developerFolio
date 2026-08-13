@@ -25,9 +25,7 @@ describe("ExperienceCard", () => {
   });
 
   it("renders dark mode classes", () => {
-    const wrapper = mount(
-      <ExperienceCard cardInfo={cardInfo} isDark={true} />
-    );
+    const wrapper = mount(<ExperienceCard cardInfo={cardInfo} isDark={true} />);
     expect(wrapper.find(".experience-card-dark").exists()).toBe(true);
     expect(wrapper.find(".experience-text-role.dark-mode-text").exists()).toBe(
       true
@@ -35,9 +33,9 @@ describe("ExperienceCard", () => {
     expect(wrapper.find(".experience-text-date.dark-mode-text").exists()).toBe(
       true
     );
-    expect(
-      wrapper.find(".experience-text-desc.dark-mode-text").exists()
-    ).toBe(true);
+    expect(wrapper.find(".experience-text-desc.dark-mode-text").exists()).toBe(
+      true
+    );
     expect(wrapper.find("li.subTitle.dark-mode-text").length).toBe(2);
   });
 
