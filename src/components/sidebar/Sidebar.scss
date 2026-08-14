@@ -1,0 +1,254 @@
+@import "../../_globalColor";
+
+$sidebar-width: 200px;
+$sidebar-z: 900;
+$header-offset: 108px;
+
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 16px;
+  z-index: $sidebar-z + 2;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  background: $buttonColor;
+  box-shadow: 0 4px 16px $lightBoxShadowDarker;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: $buttonHover;
+  }
+
+  &.sidebar-toggle-dark {
+    background: $buttonColor;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .sidebar-toggle-bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: $textColorDark;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  &.is-open .sidebar-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &.is-open .sidebar-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open .sidebar-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.portfolio-sidebar {
+  position: fixed;
+  top: $header-offset;
+  left: 16px;
+  z-index: $sidebar-z;
+  width: $sidebar-width;
+  max-height: calc(100vh - #{$header-offset} - 16px);
+  overflow-y: auto;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid $lightBorder1;
+  box-shadow: 0 8px 28px $lightBoxShadowDark;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &.dark {
+    background: rgba(23, 28, 40, 0.94);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+    .sidebar-title {
+      color: $textColorDark;
+    }
+
+    .sidebar-link {
+      color: rgba(255, 255, 255, 0.78);
+
+      &:hover,
+      &.is-active {
+        color: $textColorDark;
+        background: rgba(85, 25, 139, 0.35);
+      }
+
+      &.is-active .sidebar-dot {
+        background: $progressBarSpanBG;
+        box-shadow: 0 0 0 4px rgba(170, 165, 255, 0.25);
+      }
+    }
+
+    .sidebar-dot {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .sidebar-close {
+      color: $textColorDark;
+    }
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 6px;
+}
+
+.sidebar-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $subTitle;
+}
+
+.sidebar-close {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: $textColor;
+  padding: 0 4px;
+}
+
+.sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  color: $textColor;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: $headerHoverBG;
+    color: $buttonColor;
+  }
+
+  &.is-active {
+    background: rgba(85, 25, 139, 0.1);
+    color: $buttonColor;
+    font-weight: 600;
+  }
+
+  &.is-active .sidebar-dot {
+    background: $buttonColor;
+    box-shadow: 0 0 0 4px rgba(85, 25, 139, 0.15);
+  }
+}
+
+.sidebar-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $subTitle;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sidebar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Give long-page content room so the rail does not cover text */
+@media (min-width: 1100px) {
+  body {
+    scroll-padding-top: 80px;
+  }
+
+  .main,
+  .greet-main,
+  .education-section,
+  .tw-main-div,
+  #experience {
+    scroll-margin-top: 80px;
+  }
+
+  .portfolio-page {
+    padding-left: calc(#{$sidebar-width} + 28px);
+  }
+}
+
+@media (max-width: 1099px) {
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: $sidebar-z - 1;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+
+  .portfolio-sidebar {
+    top: 0;
+    left: 0;
+    transform: translateX(-105%);
+    width: min(280px, 82vw);
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0 16px 16px 0;
+    padding: 72px 16px 24px;
+    transition: transform 0.25s ease;
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar-close {
+    display: block;
+  }
+
+  .sidebar-header {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-link {
+    padding: 12px 12px;
+    font-size: 1rem;
+  }
+}
