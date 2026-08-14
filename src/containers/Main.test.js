@@ -45,8 +45,12 @@ describe("Main", () => {
 
     expect(wrapper.find("SplashScreen").exists()).toBe(false);
     expect(wrapper.find("Header").exists()).toBe(true);
+    expect(wrapper.find("Sidebar").exists()).toBe(true);
     expect(wrapper.find("Greeting").exists()).toBe(true);
     expect(wrapper.find("Footer").exists()).toBe(true);
+    // Header stays full-width outside the padded content so it cannot sit under the rail
+    expect(wrapper.find(".portfolio-page Header").exists()).toBe(false);
+    expect(wrapper.find(".portfolio-page Sidebar").exists()).toBe(true);
 
     wrapper.unmount();
   });

@@ -3,6 +3,12 @@
 /*React-headroom*/
 .headroom-wrapper {
   max-height: 100px;
+  position: relative;
+  z-index: 1100;
+}
+
+.headroom {
+  z-index: 1100 !important;
 }
 
 /* header */
